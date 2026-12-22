@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: porch-guardian
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: BASE_URL
+        sync: false
+      - key: RING_CLIENT_ID
+        sync: false
+      - key: RING_CLIENT_SECRET
+        sync: false
+      - key: RING_TOKEN_URL
+        value: https://oauth.ring.com/oauth/token
+      # Base for Ring API /v1 paths — copy from the Ring Developer Console.
+      # TODO(RING-CONSOLE): no default exists in the docs.
+      - key: RING_API_BASE
+        sync: false
+      # Console-issued HMAC Signature Key (webhook X-Signature + /link nonce).
+      # Must be pasted from the console — never generateValue (Ring issues it).
+      - key: HMAC_SIGNATURE_KEY
+        sync: false

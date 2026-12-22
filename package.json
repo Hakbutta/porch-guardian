@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^5.3.0"},"description":"Porch Guardian — public site, Ring account linking, token exchange, and webhook backend for the Ring App Challenge listing.","engines":{"node":">=18"},"main":"server.js","name":"porch-guardian-web","private":true,"scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"commonjs","version":"0.1.0"}
